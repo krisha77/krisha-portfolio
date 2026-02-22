@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krisha Ramesh | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+    <img src="./Photo.jpg" class="profile-pic" alt="Krisha Ramesh">
+    <h1>Krisha Ramesh</h1>
+    <p>Software Developer | Web Developer</p>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#about" class="nav-link active">About</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#experience" class="nav-link">Internships</a>
+    <a href="#contact" class="nav-link">Contact</a>
+</nav>
+
+<section id="about" class="reveal">
+    <h2>About Me</h2>
+    <p>
+        I am a pre-final year B.Tech Information Technology student passionate about
+        software and web development. I enjoy building clean, scalable web
+        applications and learning through real-world projects.
+    </p>
+</section>
+
+<section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <div class="skill-grid">
+        <div class="skill-card">HTML5</div>
+        <div class="skill-card">CSS3</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">React.js</div>
+        <div class="skill-card">Node.js</div>
+        <div class="skill-card">Tailwind CSS</div>
+        <div class="skill-card">Java</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">MySQL</div>
+        <div class="skill-card">MongoDB</div>
+    </div>
+</section>
+
+<section id="projects" class="reveal">
+    <h2>Projects</h2>
+
+    <div class="project">
+        <h3>Musify – Music Streaming Web App</h3>
+        <p>
+            Built using HTML, CSS, Tailwind CSS, React.js, and Firebase with
+            authentication and live music API integration.
+        </p>
+    </div>
+
+    <div class="project">
+        <h3>JioSaavn Clone – Frontend</h3>
+        <p>
+            Designed a responsive frontend clone using HTML,
+            Tailwind CSS, and JavaScript.
+        </p>
+    </div>
+</section>
+
+<section id="experience" class="reveal">
+    <h2>Internships</h2>
+
+    <div class="project">
+        <h3>Web Development Intern – Tek Pyramid</h3>
+        <p>
+            Worked with HTML, CSS, and React.js to build beginner-level
+            web applications.
+        </p>
+    </div>
+
+    <div class="project">
+        <h3>Full Stack Development Intern – Informatronics</h3>
+        <p>
+            Learned full-stack fundamentals and contributed to
+            application development.
+        </p>
+    </div>
+</section>
+
+<section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p>Email: krisha.ramesh777@gmail.com</p>
+    <p>Phone: +91 88384 85975</p>
+
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/krisha-ramesh-8a92182a2/" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/krisha77" target="_blank">
+            <i class="fab fa-github"></i>
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Krisha Ramesh</p>
+</footer>
+
+<script>
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 160;
+            if (scrollY >= sectionTop) {
+                current = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+                link.classList.add("active");
+            }
+        });
+    });
+
+    const reveals = document.querySelectorAll(".reveal");
+    const revealOnScroll = () => {
+        reveals.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight - 120) {
+                el.classList.add("show");
+            }
+        });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+</script>
+
+</body>
+</html>
